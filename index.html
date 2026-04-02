@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Framtech | Master the Future of Tech</title>
+    
+    <!-- Google Fonts: Outfit for Headings, Inter for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Remix Icons for modern UI icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-dark1: #0f172a;
+            --bg-card: #1e293b;
+            --primary: #3b82f6; /* Bright Blue */
+            --accent: #10b981;  /* Neon Green for success/call */
+            --highlight: #8b5cf6; /* Purple */
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --gradient-main: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.5);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark1);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center { text-align: center; }
+        .text-gradient {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-main);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .btn-call {
+            background: var(--accent);
+            color: #000;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+        
+        .btn-call:hover {
+            background: #34d399;
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 15px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: white;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding-top: 160px;
+            padding-bottom: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background Glow Effect */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59,130,246,0.2) 0%, rgba(15,23,42,0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero-text p {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Floating Badge Animation */
+        .float-badge {
+            position: absolute;
+            background: rgba(30, 41, 59, 0.9);
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .badge-1 { top: 10%; left: -20px; }
+        .badge-2 { bottom: 15%; right: -20px; animation-delay: 1.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* --- TECH STACK STRIP --- */
+        .tech-stack {
+            background: #0b1120;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .tech-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .tech-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .tech-item:hover {
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* --- COURSES SECTION --- */
+        .courses-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .courses-section .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        .course-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .course-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .course-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.05);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .card-link {
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .card-link:hover {
+            text-decoration: underline;
+        }
+
+        /* --- WHY CHOOSE US --- */
+        .features-section {
+            background: #0b1120;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .feature-item h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            color: var(--text-muted);
+        }
+
+        /* --- CONTACT/CTA BANNER --- */
+        .cta-section {
+            background: var(--gradient-main);
+            position: relative;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+        
+        /* Decorative circle in CTA */
+        .cta-section::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .phone-display {
+            font-size: 2rem;
+            font-weight: 800;
+            background: white;
+            color: var(--primary);
+            padding: 15px 40px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: var(--transition);
+        }
+
+        .phone-display:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #020617;
+            padding: 60px 0 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h2 {
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+        }
+
+        .footer-col h4 {
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-muted);
+            transition: 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-text p {
+                margin: 0 auto 30px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .float-badge {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* In a real app, add JS toggle */
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .phone-display {
+                font-size: 1.5rem;
+                padding: 10px 20px;
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Fram<span>tech</span></a>
+                
+                <ul class="nav-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#tech-stack">Technologies</a></li>
+                    <li><a href="#why-us">Why Us</a></li>
+                </ul>
+
+                <a href="tel:07011763414" class="btn btn-primary">
+                    <i class="ri-phone-fill"></i> 07011763414
+                </a>
+                
+                <div class="mobile-menu-btn">
+                    <i class="ri-menu-3-line"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Launch Your Career in <span class="text-gradient">Software Engineering</span></h1>
+                    <p>Join Framtech and master the skills that define the future. From Fullstack Development to Product Design, we turn beginners into industry-ready pros.</p>
+                    <div class="hero-buttons">
+                        <a href="tel:07011763414" class="btn btn-call">
+                            <i class="ri-customer-service-2-line"></i> Call Now & Enroll
+                        </a>
+                        <a href="#courses" class="btn btn-outline">
+                            View Courses <i class="ri-arrow-down-line"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <!-- Using a tech-themed placeholder -->
+                    <img src="https://picsum.photos/seed/techcode/600/400" alt="Student Coding">
+                    
+                    <!-- Floating badges for visual flair -->
+                    <div class="float-badge badge-1">
+                        <i class="ri-reactjs-line" style="color: #61DAFB; font-size: 1.5rem;"></i>
+                        <span>Learn React</span>
+                    </div>
+                    <div class="float-badge badge-2">
+                        <i class="ri-code-s-slash-line" style="color: #10b981; font-size: 1.5rem;"></i>
+                        <span>Fullstack Mastery</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Strip -->
+    <section id="tech-stack" class="tech-stack">
+        <div class="container">
+            <div class="tech-grid">
+                <div class="tech-item"><i class="ri-java-line"></i> Java</div>
+                <div class="tech-item"><i class="ri-javascript-line"></i> JavaScript</div>
+                <div class="tech-item"><i class="ri-python-line"></i> Python</div>
+                <div class="tech-item"><i class="ri-hashtag"></i> C#</div>
+                <div class="tech-item"><i class="ri-reactjs-line"></i> React</div>
+                <div class="tech-item"><i class="ri-html5-line"></i> HTML & CSS</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="section-padding courses-section">
+        <div class="container">
+            <div class="text-center">
+                <h2>Our <span class="text-gradient">Premium Courses</span></h2>
+                <p class="subtitle">Choose a learning path tailored to your career goals. Expert-led training with real-world projects.</p>
+            </div>
+
+            <div class="courses-grid">
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <div class="card-icon">
+                        <i class="ri-stack-line"></i>
+                    </div>
+                    <h3>Software Engineering</h3>
+                    <p>The complete package. Learn the fundamentals of software design, architecture, and engineering best practices.</p>
+                    <div class="course-tags">
+                        <span class="tag">Algorithms</span>
+                        <span class="tag">System Design</span>
+                        <span class="tag">SDLC</span>
+                    </div>
+                    <a href="tel:07011763414" class="card-link">Enroll Now <i class="ri-arrow-right-line"></i></a>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <div class="card-icon">
+                        <i class="ri-layout-masonry-line"></i>
+                    </div>
+                    <h3>Fullstack Development</h3>
+                    <p>Master both the server and the client side. Build robust web applications from database to UI.</p>
+                    <div class="course-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">SQL/NoSQL</span>
+                    </div>
+                    <a href="tel:07011763414" class="card-link">Enroll Now <i class="ri-arrow-right-line"></i></a>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <div class="card-icon">
+                        <i class="ri-window-line"></i>
+                    </div>
+                    <h3>Frontend Development</h3>
+                    <p>Focus on the user experience. Learn to build beautiful, responsive, and interactive interfaces.</p>
+                    <div class="course-tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS3</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                    <a href="tel:07011763414" class="card-link">Enroll Now <i class="ri-arrow-right-line"></i></a>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="course-card">
+                    <div class="card-icon">
+                        <i class="ri-server-line"></i>
+                    </div>
+                    <h3>Backend Development</h3>
+                    <p>Build the logic that powers the web. Learn APIs, databases, and server-side languages.</p>
+                    <div class="course-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">C#</span>
+                    </div>
+                    <a href="tel:07011763414" class="card-link">Enroll Now <i class="ri-arrow-right-line"></i></a>
+                </div>
+
+                <!-- Course 5 -->
+                <div class="course-card">
+                    <div class="card-icon">
+                        <i class="ri-pen-nib-line"></i>
+                    </div>
+                    <h3>Technical Writing</h3>
+                    <p>Bridge the gap between complex code and end-users. Learn documentation, API specs, and blogging.</p>
+                    <div class="course-tags">
+                        <span class="tag">Documentation</span>
+                        <span class="tag">API Guides</span>
+                        <span class="tag">Communication</span>
+                    </div>
+                    <a href="tel:07011763414" class="card-link">Enroll Now <i class="ri-arrow-right-line"></i></a>
+                </div>
+
+                <!-- Course 6 -->
+                <div class="course-card">
+                    <div class="card-icon">
+                        <i class="ri-pencil-ruler-2-line"></i>
+                    </div>
+                    <h3>Product Design</h3>
+                    <p>Design products that users love. Master UI/UX principles, prototyping, and user research.</p>
+                    <div class="course-tags">
+                        <span class="tag">Figma</span>
+                        <span class="tag">Wireframing</span>
+                        <span class="tag">UX Research</span>
+                    </div>
+                    <a href="tel:07011763414" class="card-link">Enroll Now <i class="ri-arrow-right-line"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="why-us" class="section-padding features-section">
+        <div class="container">
+            <div class="text-center">
+                <h2>Why Choose <span class="text-gradient">Framtech?</span></h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="ri-mentor-line"></i></div>
+                    <h3>Expert Mentors</h3>
+                    <p>Learn directly from senior engineers and designers actively working in the tech industry.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="ri-projector-line"></i></div>
+                    <h3>Real Projects</h3>
+                    <p>Don't just copy syntax. Build portfolio-worthy projects that solve real problems.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="ri-group-line"></i></div>
+                    <h3>Community</h3>
+                    <p>Join a network of like-minded learners. Collaborate, share, and grow together.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="ri-briefcase-4-line"></i></div>
+                    <h3>Career Support</h3>
+                    <p>We guide you through CV reviews, mock interviews, and job placement strategies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section id="contact" class="section-padding cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Start Your Tech Journey?</h2>
+                <p>Spaces are limited. Contact us today to discuss your learning path and clarify any questions.</p>
+                
+                <a href="tel:07011763414" class="phone-display">
+                    <i class="ri-phone-fill"></i> 07011763414
+                </a>
+                
+                <br>
+                <a href="tel:07011763414" class="btn" style="background: white; color: var(--primary);">
+                    Call for Clarifications
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">Fram<span>tech</span></a>
+                    <p>Empowering the next generation of tech leaders through practical, hands-on education.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Courses</h4>
+                    <ul>
+                        <li><a href="#">Software Engineering</a></li>
+                        <li><a href="#">Fullstack Dev</a></li>
+                        <li><a href="#">Backend Dev</a></li>
+                        <li><a href="#">Product Design</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Languages</h4>
+                    <ul>
+                        <li><a href="#">Python</a></li>
+                        <li><a href="#">Java</a></li>
+                        <li><a href="#">JavaScript</a></li>
+                        <li><a href="#">C#</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="ri-phone-line"></i> 07011763414</li>
+                        <li><i class="ri-map-pin-line"></i> Lagos, Nigeria</li>
+                        <li><i class="ri-mail-line"></i> info@framtech.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Framtech. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Minimal Scripts for Mobile Menu -->
+    <script>
+        // Simple script for mobile navigation toggling
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuBtn.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.background = '#0f172a';
+                navLinks.style.padding = '20px';
+                navLinks.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>

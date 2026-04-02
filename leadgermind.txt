@@ -1,0 +1,206 @@
+🧍 USE CASE DIAGRAM (Layout)
+          (User)
+            |
+  -------------------------
+  |     |      |         |
+(Register) (Login) (Add Transaction)
+                     |
+             -----------------
+             |               |
+        (Add Income)   (Add Expense)
+
+            |
+     (View Transactions)
+            |
+     (View Dashboard)
+            |
+     (Predict Cashflow)
+            |
+      (Make Payment)
+
+🧠 CLASS DIAGRAM (CORE SYSTEM)
++-------------------+
+|       User        |
++-------------------+
+| id: Long          |
+| email: String     |
+| password: String  |
++-------------------+
+          |
+          | 1
+          |
+          | *
++-------------------+
+|     Business      |
++-------------------+
+| id: Long          |
+| name: String      |
+| industry: String  |
+| ownerId: Long     |
++-------------------+
+          |
+          | 1
+          |
+          | *
++-------------------+
+|   Transaction     |
++-------------------+
+| id: Long          |
+| amount: Double    |
+| category: String  |
+| description: String|
+| date: Date        |
+| businessId: Long  |
++-------------------+
+          |
+          | *
+          |
+          | 1
++-------------------+
+|     Category      |
++-------------------+
+| id: Long          |
+| name: String      |
+| type: String      |
++-------------------+
+
++-------------------+
+|    Prediction     |
++-------------------+
+| id: Long          |
+| businessId: Long  |
+| predictedIncome   |
+| predictedExpense  |
+| month             |
++-------------------+
+
++-------------------+
+|      Payment      |
++-------------------+
+| id: Long          |
+| amount: Double    |
+| status: String    |
+| reference: String |
+| date: Date        |
++-------------------+
+
+🔗 RELATIONSHIPS (IMPORTANT — DRAW LINES)
+User 1 -------- * Business
+
+Business 1 -------- * Transaction
+
+Transaction * -------- 1 Category
+
+Business 1 -------- * Prediction
+
+🔄 SEQUENCE DIAGRAM (Add Transaction Flow)
+User → API Gateway → Transaction Service → AI Service → Database
+full Flow
+User
+ |
+ | 1. Add Transaction
+ v
+API Gateway
+ |
+ | 2. Forward request
+ v
+Transaction Service
+ |
+ | 3. Send description
+ v
+AI Service
+ |
+ | 4. Return category
+ v
+Transaction Service
+ |
+ | 5. Save data
+ v
+Database
+ |
+ | 6. Success response
+ v
+User
+
+⚙️ COMPONENT DIAGRAM (Microservices)
+            +------------------+
+            |   API Gateway    |
+            +------------------+
+                     |
+ ---------------------------------------------------
+ |        |             |            |              |
+ |        |             |            |              |
++----+  +-----------+  +-----------+  +----------+  +-----------+
+|Auth|  |Transaction|  |Analytics  |  |AI Service|  | Payment   |
+|Svc |  | Service   |  | Service   |  |          |  | Service   |
++----+  +-----------+  +-----------+  +----------+  +-----------+
+                     |
+               +-------------+
+               | Databases   |
+               +-------------+
+
+🔁 ACTIVITY DIAGRAM (Payment Flow)
+Start
+  ↓
+User clicks Pay
+  ↓
+Send request to Payment Service
+  ↓
+Call Quickteller API
+  ↓
+Payment successful?
+   ↓ Yes                ↓ No
+Save transaction       End
+  ↓
+Update dashboard
+  ↓
+End
+
+📦 PACKAGE STRUCTURE (VERY IMPORTANT)
++----------------------+
+|   transaction-service|
++----------------------+
+| controller           |
+| service              |
+| repository           |
+| model                |
++----------------------+
+
++----------------------+
+|   auth-service       |
++----------------------+
+
++----------------------+
+|   analytics-service  |
++----------------------+
+
++----------------------+
+|   ai-service         |
++----------------------+
+
+Quickteller Payment Gateway APIs
+
+i want the developer APIs (Quickteller APIs)
+
+
+                 +------------------+
+                 |   API Gateway    |
+                 +------------------+
+                          |
+ -------------------------------------------------------------------
+ |        |            |            |             |                  |
+ |        |            |            |             |                  |
++----+ +-----------+ +-----------+ +----------+ +-----------+ +-------------+
+|Auth| |Transaction| |Analytics  | |AI Service| | Payment   | |  Eureka     |
+|Svc | | Service   | | Service   | |          | | Service   | |  Server     |
++----+ +-----------+ +-----------+ +----------+ +-----------+ +-------------+
+                                                   |
+                                                   |
+                                           +----------------------+
+                                           |  Quickteller API     |
+                                           | (External System)    |
+                                           +----------------------+
+                                                   |
+                                           (Webhook Callback)
+                                                   |
+                                             Payment Service
